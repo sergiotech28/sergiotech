@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin: Note Builder</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f0f2f5;
+            padding-top: 50px;
+        }
+
+        .container {
+            max-width: 700px;
+        }
+
+        .result-box {
+            background: #e9ecef;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: monospace;
+            word-break: break-all;
+        }
+
+        .code-display {
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+            color: #d63384;
+            font-weight: bold;
+            background: #fff;
+            padding: 10px;
+            border-radius: 5px;
+            border: 2px dashed #d63384;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🛠️ Admin Note Builder</h4>
+            </div>
+            <div class="card-body">
+                <p class="text-muted small">Fill in the details below. The system will automatically generate a secure
+                    password and the code for you.</p>
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Note Title:</label>
+                        <input type="text" id="titleInput" class="form-control" placeholder="e.g. Advanced Networking">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Topic Category:</label>
+                        <input type="text" id="topicInput" class="form-control" placeholder="e.g. Networking">
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label">Filename (in theory_notes folder):</label>
+                        <input type="text" id="fileInput" class="form-control"
+                            placeholder="e.g. theory_notes/networking_adv.pdf">
+                    </div>
+                </div>
+
+                <button id="buildBtn" class="btn btn-primary w-100 mt-4 py-2 fw-bold">
+                    <i class="fas fa-magic me-2"></i>Create New Note Entry
+                </button>
+
+                <div id="resultArea" style="display:none;" class="mt-4">
+                    <hr>
+                    <div class="text-center mb-4">
+                        <label class="form-label text-muted text-uppercase small ls-1">Generated Access Code (Save
+                            This!)</label>
+                        <div class="code-display" id="generatedCode"></div>
+                        <small class="text-danger">You must give this code to the student.</small>
+                    </div>
+
+                    <div class="alert alert-success">
+                        <h6 class="alert-heading fw-bold"><i class="fas fa-check-circle me-1"></i> Success!</h6>
+                        <p class="small mb-0">Copy the text below and paste it into <code>js/notes-data.js</code>:</p>
+                    </div>
+
+                    <div style="position: relative;">
+                        <pre class="bg-dark text-light p-3 rounded" id="jsonOutput"></pre>
+                        <button id="copyBtn"
+                            class="btn btn-sm btn-light position-absolute top-0 end-0 m-2">Copy</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        // Helper: Generate SHA-256 Hash
+        async function sha256(message) {
+            const msgBuffer = new TextEncoder().encode(message);
+            const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+            const hashArray = Array.from(new Uint8Array(hashBuffer));
+            const hashHex = hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+            return hashHex;
+        }
+
+        // Helper: Generate Random Code (e.g. NET-X92)
+        function generateRandomCode(prefix) {
+            const topicPrefix = (prefix || 'NOTE').substring(0, 3).toUpperCase();
+            const randomSuffix = Math.random().toString(36).substring(2, 5).toUpperCase(); // 3 random chars
+            const year = "25";
+            return `${topicPrefix}${randomSuffix}${year}`;
+        }
+
+        const buildBtn = document.getElementById('buildBtn');
+        const resultArea = document.getElementById('resultArea');
+        const generatedCodeDisplay = document.getElementById('generatedCode');
+        const jsonOutput = document.getElementById('jsonOutput');
+        const copyBtn = document.getElementById('copyBtn');
+
+        buildBtn.addEventListener('click', async () => {
+            // 1. Get Inputs
+            const title = document.getElementById('titleInput').value.trim() || "New Note";
+            const topic = document.getElementById('topicInput').value.trim() || "General";
+            const filename = document.getElementById('fileInput').value.trim() || "theory_notes/file.pdf";
+
+            // 2. Generate Random Code
+            const newCode = generateRandomCode(topic);
+
+            // 3. Hash the Code
+            const hash = await sha256(newCode);
+
+            // 4. Update UI
+            generatedCodeDisplay.textContent = newCode;
+
+            // 5. Generate JSON
+            // Using a random ID for now, user might need to adjust manually if they care about ID order, 
+            // but for this array structure ID isn't strictly used for indexing.
+            const newId = Math.floor(Math.random() * 1000) + 10;
+
+            const jsonString = `
+    {
+        id: ${newId},
+        title: "${title}",
+        topic: "${topic}",
+        price: 10,
+        filename: "${filename}",
+        codeHash: "${hash}" // Code: ${newCode}
+    },`;
+
+            jsonOutput.textContent = jsonString;
+            resultArea.style.display = 'block';
+        });
+
+        copyBtn.addEventListener('click', () => {
+            navigator.clipboard.writeText(jsonOutput.textContent);
+            copyBtn.textContent = 'Copied!';
+            setTimeout(() => copyBtn.textContent = 'Copy', 2000);
+        });
+    </script>
+</body>
+
+</html>

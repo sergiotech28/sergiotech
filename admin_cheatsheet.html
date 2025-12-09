@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin: Code Cheat Sheet</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            background-color: #f8f9fa;
+            padding: 30px;
+        }
+
+        .table-responsive {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .password-cell {
+            font-family: monospace;
+            font-size: 1.1rem;
+            color: #d63384;
+            font-weight: bold;
+            background: #fdf2f7;
+            padding: 4px 8px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1><i class="fas fa-key me-2 text-warning"></i>Access Code Cheat Sheet</h1>
+            <div>
+                <a href="admin_generator.html" class="btn btn-outline-primary me-2"><i class="fas fa-plus me-2"></i>New
+                    Note</a>
+                <a href="index.html" class="btn btn-outline-secondary"><i class="fas fa-home me-2"></i>Home</a>
+            </div>
+        </div>
+
+        <div class="alert alert-warning">
+            <i class="fas fa-lock me-2"></i> <strong>Admin Only:</strong> This page reveals all secure passwords. Do not
+            share.
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>Topic</th>
+                        <th>Note Title</th>
+                        <th>Filename</th>
+                        <th>ACCESS CODE</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="codesTableBody">
+                    <tr>
+                        <td colspan="5" class="text-center py-4">
+                            <div class="spinner-border text-primary"></div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        // Function to fetch and parse the raw JS file
+        async function loadCodes() {
+            try {
+                // Fetch the raw text of the data file
+                const response = await fetch('js/notes-data.js?' + new Date().getTime()); // Prevent caching
+                if (!response.ok) throw new Error("Could not load notes-data.js");
+                const text = await response.text();
+
+                const tbody = document.getElementById('codesTableBody');
+                tbody.innerHTML = '';
+
+                const chunks = text.split('{');
+                let count = 0;
+
+                chunks.forEach(chunk => {
+                    const codeMatch = chunk.match(/\/\/\s*Code:\s*([A-Za-z0-9\-\_]+)/);
+                    if (codeMatch) {
+                        const code = codeMatch[1].trim();
+
+                        const titleMatch = chunk.match(/title:\s*"([^"]+)"/);
+                        const topicMatch = chunk.match(/topic:\s*"([^"]+)"/);
+                        const fileMatch = chunk.match(/filename:\s*"([^"]+)"/);
+
+                        const title = titleMatch ? titleMatch[1] : "Unknown Title";
+                        const topic = topicMatch ? topicMatch[1] : "-";
+                        const filename = fileMatch ? fileMatch[1] : "-";
+
+                        // Create Row
+                        const tr = document.createElement('tr');
+                        tr.innerHTML = `
+                            <td><span class="badge bg-secondary">${topic}</span></td>
+                            <td class="fw-bold text-dark">${title}</td>
+                            <td class="small text-muted">${filename}</td>
+                            <td><span class="password-cell">${code}</span></td>
+                            <td>
+                                <button class="btn btn-success btn-sm" onclick="sendWhatsApp('${code}', '${title.replace(/'/g, "\\'")}')">
+                                    <i class="fab fa-whatsapp me-1"></i> Send Code
+                                </button>
+                            </td>
+                        `;
+                        tbody.appendChild(tr);
+                        count++;
+                    }
+                });
+
+                if (count === 0) {
+                    tbody.innerHTML = '<tr><td colspan="5" class="text-center text-danger">No codes found. Make sure comments format is "// Code: XYZ"</td></tr>';
+                }
+
+            } catch (err) {
+                document.getElementById('codesTableBody').innerHTML = `
+                    <tr><td colspan="5" class="text-center text-danger">
+                        <i class="fas fa-exclamation-triangle me-2"></i> Error loading data.<br>
+                        Make sure you are running this on XAMPP (localhost).<br>
+                        Error: ${err.message}
+                    </td></tr>`;
+            }
+        }
+
+        // Send WhatsApp Function
+        window.sendWhatsApp = (code, title) => {
+            const phone = prompt("Enter Student's Phone Number (e.g. 055...)");
+            if (phone) {
+                // Remove spaces/dashes if any
+                const cleanPhone = phone.replace(/[^0-9]/g, '');
+                // Ensure international format if missing (Simple check for Ghana)
+                const finalPhone = cleanPhone.startsWith('0') ? '233' + cleanPhone.substring(1) : cleanPhone;
+
+                const message = `Payment confirmed! Thanks. Your secure access code for "${title}" is: *${code}*`;
+                const url = `https://wa.me/${finalPhone}?text=${encodeURIComponent(message)}`;
+                window.open(url, '_blank');
+            }
+        }
+
+        loadCodes();
+    </script>
+</body>
+
+</html>

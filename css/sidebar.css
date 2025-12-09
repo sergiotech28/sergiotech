@@ -1,0 +1,101 @@
+@media (max-width: 991.98px) {
+    .offcanvas {
+        transition: transform 0.3s ease-in-out;
+        background-color: #1E3A8A;
+        /* Primary Dark Blue */
+        color: white;
+    }
+
+    .offcanvas-body {
+        padding: 2rem 1.5rem;
+    }
+
+    /* Nav Item Styling */
+    .navbar-nav .nav-item {
+        margin-bottom: 15px;
+    }
+
+    .navbar-nav .nav-link {
+        color: rgba(255, 255, 255, 0.8) !important;
+        font-size: 1.1rem;
+        font-weight: 500;
+        padding: 10px 15px;
+        border-radius: 8px;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+    }
+
+    /* Hover Effect: Slide & Highlight */
+    .navbar-nav .nav-link:hover,
+    .navbar-nav .nav-link.active {
+        color: #fff !important;
+        background-color: rgba(255, 255, 255, 0.1);
+        transform: translateX(10px);
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Active State Indicator */
+    .navbar-nav .nav-link.active::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        height: 60%;
+        width: 4px;
+        background-color: #0dcaf0;
+        /* Cyan highlight */
+        border-radius: 0 4px 4px 0;
+    }
+}
+
+/* Desktop Styling */
+@media (min-width: 992px) {
+
+    /* Ensure the menu content pushes to the right */
+    .offcanvas-lg {
+        display: flex;
+        justify-content: flex-end;
+        flex-grow: 1;
+    }
+
+    .navbar-nav {
+        justify-content: flex-end;
+        width: 100%;
+    }
+
+    /* Friendly Desktop Links */
+    .navbar-nav .nav-link {
+        position: relative;
+        padding: 0.5rem 1rem;
+        transition: color 0.3s ease;
+        text-align: center;
+    }
+
+    .navbar-nav .nav-link:hover {
+        color: #06B6D4 !important;
+        /* Secondary Cyan */
+    }
+
+    /* Underline Animation */
+    .navbar-nav .nav-link::after {
+        content: '';
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: 5px;
+        left: 50%;
+        background-color: #06B6D4;
+        transition: all 0.3s ease;
+        opacity: 0;
+    }
+
+    .navbar-nav .nav-link:hover::after {
+        width: 80%;
+        left: 10%;
+        opacity: 1;
+    }
+}

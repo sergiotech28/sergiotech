@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Tips & Resources - SergioIT Solutions</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/sidebar.css">
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        :root {
+            --primary-color: #1E3A8A;
+            /* Deep Blue */
+            --secondary-color: #06B6D4;
+            /* Teal */
+            --accent-color: #F97316;
+            /* Coral */
+        }
+
+        /* Navbar */
+        .navbar {
+            background-color: var(--primary-color);
+        }
+
+        .navbar .nav-link.active {
+            background-color: rgba(255, 255, 255, 0.15);
+            border-radius: 5px;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 5rem 0;
+            border-radius: 0 0 50px 50px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-weight: 700;
+        }
+
+        /* Content Cards */
+        .tip-card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+            height: 100%;
+        }
+
+        .tip-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .tip-icon {
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 2rem 0;
+        }
+
+        .main-wrapper {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .content-section {
+            flex: 1;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="main-wrapper">
+        <!-- Navbar -->
+        <nav class="navbar navbar-expand-lg navbar-dark fixed-top shadow">
+            <div class="container">
+                <a class="navbar-brand" href="index.html">SergioIT Solutions</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas"
+                    data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="offcanvas-lg offcanvas-end" tabindex="-1" id="offcanvasNavbar"
+                    aria-labelledby="offcanvasNavbarLabel">
+                    <div class="offcanvas-header">
+                        <h5 class="offcanvas-title" id="offcanvasNavbarLabel">Menu</h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"
+                            aria-label="Close"></button>
+                    </div>
+                    <div class="offcanvas-body">
+                        <ul class="navbar-nav ms-auto flex-grow-1 pe-3">
+                            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                            <li class="nav-item"><a class="nav-link" href="papers.html">Exam Papers</a></li>
+                            <li class="nav-item"><a class="nav-link" href="theory.html">Theory Notes</a></li>
+                            <li class="nav-item"><a class="nav-link" href="search.html">Search</a></li>
+                            <li class="nav-item"><a class="nav-link" href="tips.html">Study Tips</a></li>
+                            <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                            <li class="nav-item"><a class="nav-link" href="faq.html">FAQ</a></li>
+                            <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero -->
+        <section class="hero">
+            <div class="container">
+                <h1 class="display-4 mb-3">Study Smart, Not Just Hard</h1>
+                <p class="lead">Proven tips and essential resources to ace your JHS mocks.</p>
+            </div>
+        </section>
+
+        <!-- Main Content -->
+        <section class="container content-section py-5">
+            <div class="row g-4 mb-5">
+                <!-- Tip 1 -->
+                <div class="col-md-4">
+                    <div class="card tip-card p-4 text-center">
+                        <div class="card-body">
+                            <i class="fas fa-clock tip-icon"></i>
+                            <h4 class="card-title">Time Management</h4>
+                            <p class="card-text text-muted">Create a study schedule and stick to it. Allocate more time
+                                to challenging subjects but don't neglect your strengths.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Tip 2 -->
+                <div class="col-md-4">
+                    <div class="card tip-card p-4 text-center">
+                        <div class="card-body">
+                            <i class="fas fa-edit tip-icon"></i>
+                            <h4 class="card-title">Practice Past Papers</h4>
+                            <p class="card-text text-muted">Familiarize yourself with the exam format. Use our mock
+                                papers to simulate exam conditions and time yourself.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Tip 3 -->
+                <div class="col-md-4">
+                    <div class="card tip-card p-4 text-center">
+                        <div class="card-body">
+                            <i class="fas fa-brain tip-icon"></i>
+                            <h4 class="card-title">Active Recall</h4>
+                            <p class="card-text text-muted">Instead of just reading, try to recall information from
+                                memory. Teach what you've learned to a friend or yourself.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Tip 4 (Full Width Centered) -->
+                <div class="col-md-10 offset-md-1">
+                    <div class="card tip-card p-4">
+                        <div class="card-body">
+                            <div class="text-center mb-3">
+                                <i class="fas fa-key tip-icon"></i>
+                                <h4 class="card-title">KEYS TO NOTE IN BECE COMPUTING</h4>
+                            </div>
+                            <ol class="list-group list-group-numbered list-group-flush text-start mx-auto"
+                                style="max-width: 800px;">
+                                <li class="list-group-item bg-transparent border-0">Terminologies not grammar</li>
+                                <li class="list-group-item bg-transparent border-0">Check spellings and abbreviations
+                                </li>
+                                <li class="list-group-item bg-transparent border-0">Number of questions to answer
+                                    matters</li>
+                                <li class="list-group-item bg-transparent border-0">Copying same answers: even little
+                                    mistakes are marked down</li>
+                                <li class="list-group-item bg-transparent border-0">Focus on understanding, not
+                                    memorization</li>
+                                <li class="list-group-item bg-transparent border-0">Use big pen</li>
+                                <li class="list-group-item bg-transparent border-0">When step 1(one) is wrong, all other
+                                    steps are wrong, results effect</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="mb-4 border-bottom pb-2">Useful Resources</h3>
+            <div class="list-group shadow-sm">
+                <a href="https://ghananewsagency.org/" target="_blank"
+                    class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                    <div>
+                        <h5 class="mb-1">Ghana News Agency (Education)</h5>
+                        <p class="mb-1 text-muted">Stay updated with the latest education news in Ghana.</p>
+                    </div>
+                    <i class="fas fa-external-link-alt text-secondary"></i>
+                </a>
+                <a href="#"
+                    class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                    <div>
+                        <h5 class="mb-1">WAEC Official Website</h5>
+                        <p class="mb-1 text-muted">Official information on exams and results (Check for updates).</p>
+                    </div>
+                    <i class="fas fa-external-link-alt text-secondary"></i>
+                </a>
+                <!-- Add more resources here -->
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="text-center">
+            <div class="container">
+                <p>&copy; 2025 SergioIT Solutions. All Rights Reserved.</p>
+                <p class="small">Dedicated to JHS Student Success.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Add active class script -->
+    <script>
+        // Simple script to highlight active page in sidebar
+        const currentPath = window.location.pathname.split("/").pop();
+        const navLinks = document.querySelectorAll('.nav-link');
+        navLinks.forEach(link => {
+            if (link.getAttribute('href') === currentPath) {
+                link.classList.add('active');
+            }
+        });
+    </script>
+</body>
+
+</html>
